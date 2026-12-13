@@ -39,6 +39,10 @@
           config = lib.mkIf cfg.enable {
             environment.systemPackages = [ cfg.package ];
 
+            # Make the declarative defaults effective even when the host does
+            # not enable XDG integration elsewhere in its configuration.
+            xdg.mime.enable = true;
+
             # Keep file and URI opens on the wrapped launcher. This also
             # repairs installations where an older AppImage handler was
             # registered directly against the extracted binary.

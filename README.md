@@ -25,6 +25,28 @@ appears in Fuzzel after the next NixOS rebuild. It supports opening `.fig`,
 `.pen`, `.sketch`, `.jam`, and `.deck` files through the upstream desktop
 metadata.
 
+For declarative file and URI defaults, enable the NixOS module instead of only
+adding the package to `environment.systemPackages`:
+
+```nix
+{
+  imports = [ inputs.lilyopenpencil.nixosModules.default ];
+  programs.lilyopenpencil.enable = true;
+}
+```
+
+The module installs the package and makes the packaged `openpencil.desktop`
+entry the default for OpenPencil URIs and supported document MIME types. Its
+desktop entry invokes the absolute Nix wrapper, so launches from the app menu,
+file managers, and URI handlers use the same runtime.
+
+One-time cleanup: remove any older user-level handler that directly invokes an
+extracted AppImage, such as
+`~/.local/share/applications/OpenPencil-handler.desktop`, and remove its
+`x-scheme-handler/openpencil=OpenPencil-handler.desktop` default from
+`~/.config/mimeapps.list`. Rebuild the NixOS configuration afterward so the
+declarative `openpencil.desktop` default is regenerated.
+
 ## Local test
 
 ```bash
