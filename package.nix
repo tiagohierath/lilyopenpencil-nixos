@@ -1,20 +1,16 @@
 { lib
 , appimageTools
 , fetchurl
-, glib-networking
-, gsettings-desktop-schemas
-, libsecret
-, libsoup_3
-, webkitgtk_4_1
+, version ? "0.18.0"
+, hash ? "sha256-DHXXfbtV0COqgud7yLG7CRtP/OSuHDBQPYF0Y0V9E5I="
+, url ? "https://github.com/open-pencil/open-pencil/releases/download/v${version}/OpenPencil_${version}_amd64.AppImage"
 }:
 
 let
   pname = "openpencil";
-  version = "0.18.0";
 
   src = fetchurl {
-    url = "https://github.com/open-pencil/open-pencil/releases/download/v${version}/OpenPencil_${version}_amd64.AppImage";
-    hash = "sha256-DHXXfbtV0COqgud7yLG7CRtP/OSuHDBQPYF0Y0V9E5I=";
+    inherit url hash;
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
@@ -22,13 +18,10 @@ in
 appimageTools.wrapType2 {
   inherit pname version src;
 
-  extraPkgs = _: [
-    glib-networking
-    gsettings-desktop-schemas
-    libsecret
-    libsoup_3
-    webkitgtk_4_1
-  ];
+  # The upstream AppImage already bundles WebKitGTK, JavaScriptCore, GLib
+  # networking, libsoup, libsecret, and their GIO modules. Injecting host
+  # copies creates a mixed runtime; this produced undefined-symbol warnings
+  # from GIO modules and is a plausible source of the WebKitWebProcess loop.
 
   extraInstallCommands = ''
     install -Dm444 ${appimageContents}/usr/share/applications/OpenPencil.desktop \
