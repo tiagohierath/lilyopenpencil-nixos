@@ -40,7 +40,7 @@ appimageTools.wrapType2 {
     install -Dm444 ${appimageContents}/usr/share/icons/hicolor/256x256@2/apps/OpenPencil.png \
       $out/share/icons/hicolor/256x256@2/apps/openpencil.png
     substituteInPlace $out/share/applications/openpencil.desktop \
-      --replace-fail 'Exec=OpenPencil %U' 'Exec=openpencil %U' \
+      --replace-fail 'Exec=OpenPencil %U' "Exec=$out/bin/openpencil %U" \
       --replace-fail 'Icon=OpenPencil' 'Icon=openpencil'
   '';
 

@@ -38,6 +38,20 @@
 
           config = lib.mkIf cfg.enable {
             environment.systemPackages = [ cfg.package ];
+
+            # Keep file and URI opens on the wrapped launcher. This also
+            # repairs installations where an older AppImage handler was
+            # registered directly against the extracted binary.
+            xdg.mime.defaultApplications = {
+              "x-scheme-handler/openpencil" = "openpencil.desktop";
+              "application/x-pencil-pen" = "openpencil.desktop";
+              "application/x-sketch" = "openpencil.desktop";
+              "application/x-figma" = "openpencil.desktop";
+              "application/x-figjam" = "openpencil.desktop";
+              "application/x-figma-slides" = "openpencil.desktop";
+              "application/vnd.jgraph.mxfile" = "openpencil.desktop";
+              "text/vnd.mermaid" = "openpencil.desktop";
+            };
           };
         };
     };
